@@ -26,6 +26,7 @@ struct TerminalHost: NSViewRepresentable {
         // "terminal too small" screen before the window lays out.
         let view = ToolTerminalView(frame: NSRect(x: 0, y: 0, width: 960, height: 640))
         view.font = TerminalFont.font(ofSize: fontSize)
+        TerminalTheme.matching(view.effectiveAppearance).apply(to: view)
         view.processDelegate = context.coordinator
         view.startProcess(executable: executablePath, environment: Self.environment)
         return view
@@ -87,5 +88,10 @@ final class ToolTerminalView: LocalProcessTerminalView {
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
         window?.makeFirstResponder(self)
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        TerminalTheme.matching(effectiveAppearance).apply(to: self)
     }
 }
