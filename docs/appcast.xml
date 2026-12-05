@@ -1,6 +1,16 @@
 <?xml version="1.0" standalone="yes"?>
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
-	<channel>
-		<title>Locus Top</title>
-	</channel>
+    <channel>
+        <title>Locus Top</title>
+        <item>
+            <title>2026.1</title>
+            <pubDate>Sat, 05 Dec 2026 16:58:38 -0600</pubDate>
+            <link>https://github.com/tjdraper/locus-top</link>
+            <sparkle:version>2026.1</sparkle:version>
+            <sparkle:shortVersionString>2026.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://tjdraper.github.io/locus-top/LocusTop-2026.1.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/tjdraper/locus-top/releases/download/v2026.1/LocusTop-2026.1.zip" length="5105010" type="application/octet-stream" sparkle:edSignature="xa+yOTDLtW8jR0aKXJVofk5MYfBe1SyY7wG7EQKiDoSULLeXctNwKoDboPeluEzPVQI62IGZOj1bdgtHvOyGAQ=="/>
+        </item>
+    </channel>
 </rss>
