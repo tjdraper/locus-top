@@ -24,6 +24,8 @@ From the command line:
 xcodebuild -project "Locus Top.xcodeproj" -scheme "Locus Top" -destination "platform=macOS" -skipPackagePluginValidation build
 ```
 
+Releases are built and notarized with `Scripts/release.sh`, and updates are delivered with [Sparkle](https://sparkle-project.org). See [Scripts/README.md](Scripts/README.md).
+
 The terminal is [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm).
 
 ## License

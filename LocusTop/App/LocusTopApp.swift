@@ -19,7 +19,12 @@ struct LocusTopApp: App {
         toolWindow(.htop, shortcut: "2", firstPosition: UnitPoint(x: 0.6, y: 0.6))
 
         Settings {
-            SettingsView()
+            SettingsView(updates: appDelegate.updates)
+        }
+        .commands {
+            CommandGroup(after: .appInfo) {
+                CheckForUpdatesButton(updates: appDelegate.updates)
+            }
         }
     }
 

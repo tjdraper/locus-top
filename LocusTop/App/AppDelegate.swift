@@ -1,8 +1,15 @@
 import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    let updates = UpdateController()
+
     func applicationWillFinishLaunching(_: Notification) {
         AppearancePreference.saved.apply()
+    }
+
+    func applicationDidFinishLaunching(_: Notification) {
+        BetaTrackExitWorkflow().offerIfNeeded()
+        updates.start()
     }
 
     /// Quitting with no windows open would make every launch show the chooser, so closing the last

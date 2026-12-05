@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		324EA471305F81D100DDFE7D /* Locus Top.icon in Resources */ = {isa = PBXBuildFile; fileRef = 324EA470305F81D100DDFE7D /* Locus Top.icon */; };
 		324EA485305F81D100DDFE7D /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = 324EA484305F81D100DDFE7D /* SwiftTerm */; };
+		324EA48C305F81D100DDFE7D /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 324EA48B305F81D100DDFE7D /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -28,11 +29,19 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		324EA48D305F81D100DDFE7D /* Exceptions for "LocusTop" folder in "Locus Top" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SupportingFiles/Info.plist,
+			);
+			target = 324EA43D305F81D000DDFE7D /* Locus Top */;
+		};
 		324EA489305F81D100DDFE7D /* Exceptions for "LocusTop" folder in "Locus Top Tests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				ToolLaunch/BtopConfigSeed.swift,
 				ToolLaunch/ToolPathResolver.swift,
+				Updates/UpdateChannelPreference.swift,
 			);
 			target = 324EA44A305F81D100DDFE7D /* Locus Top Tests */;
 		};
@@ -42,6 +51,7 @@
 		324EA440305F81D000DDFE7D /* LocusTop */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
+				324EA48D305F81D100DDFE7D /* Exceptions for "LocusTop" folder in "Locus Top" target */,
 				324EA489305F81D100DDFE7D /* Exceptions for "LocusTop" folder in "Locus Top Tests" target */,
 			);
 			path = LocusTop;
@@ -59,6 +69,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				324EA485305F81D100DDFE7D /* SwiftTerm in Frameworks */,
+				324EA48C305F81D100DDFE7D /* Sparkle in Frameworks */,
 			);
 		};
 		324EA448305F81D100DDFE7D /* Frameworks */ = {
@@ -110,6 +121,7 @@
 			name = "Locus Top";
 			packageProductDependencies = (
 				324EA484305F81D100DDFE7D /* SwiftTerm */,
+				324EA48B305F81D100DDFE7D /* Sparkle */,
 			);
 			productName = "Locus Top";
 			productReference = 324EA43E305F81D000DDFE7D /* Locus Top.app */;
@@ -167,6 +179,7 @@
 			packageReferences = (
 				324EA480305F81D100DDFE7D /* XCRemoteSwiftPackageReference "SwiftLintPlugins" */,
 				324EA481305F81D100DDFE7D /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+				324EA48A305F81D100DDFE7D /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 324EA43F305F81D000DDFE7D /* Products */;
@@ -355,6 +368,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LocusTop/SupportingFiles/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_CFBundleDisplayName = "Locus Top";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 TJ Draper. MIT License.";
@@ -386,6 +400,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LocusTop/SupportingFiles/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_CFBundleDisplayName = "Locus Top";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 TJ Draper. MIT License.";
@@ -491,6 +506,14 @@
 				version = 1.99.5;
 			};
 		};
+		324EA48A305F81D100DDFE7D /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -508,6 +531,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 324EA481305F81D100DDFE7D /* XCRemoteSwiftPackageReference "SwiftTerm" */;
 			productName = SwiftTerm;
+		};
+		324EA48B305F81D100DDFE7D /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 324EA48A305F81D100DDFE7D /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct SettingsView: View {
+    let updates: UpdateController
+
     @AppStorage(TerminalFont.sizeKey) private var fontSize = TerminalFont.defaultSize
     @AppStorage(AppearancePreference.defaultsKey) private var appearance = AppearancePreference.system
     @AppStorage(BtopSettingsSource.defaultsKey) private var btopSettings = BtopSettingsSource.locusTop
@@ -40,6 +42,8 @@ struct SettingsView: View {
                 Text(btopSettingsExplanation)
                     .foregroundStyle(.secondary)
             }
+
+            UpdateSettingsSection(updates: updates)
         }
         .formStyle(.grouped)
         .scrollDisabled(true)

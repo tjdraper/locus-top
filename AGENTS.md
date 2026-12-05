@@ -95,7 +95,7 @@ The user may intentionally stage acceptable work before asking for further chang
 
 ## Public Repository
 
-This repo will be public. Never commit secrets (signing certificates, notarization credentials); read them from the Keychain or environment variables. Write code, comments, commit messages, plans and docs with a public audience in mind.
+This repo will be public. Never commit secrets (signing certificates, notarization credentials, the Sparkle private key); read them from the Keychain or environment variables. Write code, comments, commit messages, plans and docs with a public audience in mind.
 
 ## Build Quality
 
@@ -109,7 +109,7 @@ The Xcode `BuildProject` MCP tool builds whichever scheme and destination Xcode 
 
 Check the build log at warning severity and fix any warnings (including SwiftLint violations) before declaring work done.
 
-A clean build is not evidence that anything works. Launch the app and look at it.
+A clean build is not evidence that anything works. Launch the app and look at it. Anything about updates, signing or Gatekeeper only behaves correctly in an installed, notarized build: test it with `Scripts/install-test-build.sh` (see `Scripts/README.md`).
 
 ## Using the Mac
 
