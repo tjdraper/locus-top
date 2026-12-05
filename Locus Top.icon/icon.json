@@ -1,27 +1,88 @@
 {
-  "fill" : {
-    "automatic-gradient" : "display-p3:0.18000,0.62000,0.42000,1.00000"
+  "fill": {
+    "automatic-gradient": "display-p3:0.85352,0.72754,0.51123,1.00000"
   },
-  "groups" : [
+  "groups": [
     {
-      "layers" : [
+      "blur-material": 1,
+      "layers": [
         {
-          "glass" : true,
-          "image-name" : "graph.svg",
-          "name" : "graph"
+          "glass": true,
+          "image-name": "lines.svg",
+          "name": "lines"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "name": "lines",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 1
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "translucency": {
+        "enabled": true,
+        "value": 0.66
+      }
+    },
+    {
+      "blur-material": 1,
+      "layers": [
+        {
+          "image-name": "shapes.svg",
+          "name": "shapes"
+        }
+      ],
+      "name": "shapes",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 1
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0
+      }
+    },
+    {
+      "blend-mode": "normal",
+      "blur-material": null,
+      "layers": [
+        {
+          "glass": true,
+          "hidden": false,
+          "image-name": "background-light.svg",
+          "name": "background-light",
+          "opacity-specializations": [
+            {
+              "appearance": "dark",
+              "value": 0
+            },
+            {
+              "appearance": "tinted",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "image-name": "background-dark.svg",
+          "name": "background-dark"
+        }
+      ],
+      "lighting": "individual",
+      "name": "background",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
       }
     }
   ],
-  "supported-platforms" : {
-    "squares" : "shared"
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": "shared"
   }
 }
