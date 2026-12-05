@@ -5,7 +5,8 @@ A small Mac app that shows [btop](https://github.com/aristocratos/btop) and [hto
 - Each tool gets one window. Open them from the chooser or the Window menu: ⌘1 for btop, ⌘2 for htop, ⌘0 for the chooser.
 - The windows open at quit come back at the next launch. With none open, the app starts with the chooser.
 - Quitting a tool (`q` in either) closes its window. Closing a window stops the tool.
-- Settings (⌘,) sets where each program is and the font size. With no location set, the app uses the first copy in `/opt/homebrew/bin`, `/usr/local/bin`, `/opt/local/bin` or `/usr/bin`.
+- Settings (⌘,) sets light, dark or system appearance, the font size, and where each program is. With no location set, the app uses the first copy in `/opt/homebrew/bin`, `/usr/local/bin`, `/opt/local/bin` or `/usr/bin`.
+- btop runs with its own copy of your btop settings by default, kept in `~/Library/Application Support/Locus Top/btop.conf`, so it can follow the app's light and dark colours without changing btop in your terminal. Settings can switch it to your own `btop.conf` instead.
 
 The tools themselves are not included. Install them with `brew install btop htop`.
 

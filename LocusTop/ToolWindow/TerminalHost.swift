@@ -14,6 +14,7 @@ enum TerminalFont {
 /// Runs one program in a terminal for as long as the view is on screen.
 struct TerminalHost: NSViewRepresentable {
     let executablePath: String
+    let arguments: [String]
     let fontSize: Double
     let onCleanExit: () -> Void
 
@@ -28,7 +29,7 @@ struct TerminalHost: NSViewRepresentable {
         view.font = TerminalFont.font(ofSize: fontSize)
         TerminalTheme.matching(view.effectiveAppearance).apply(to: view)
         view.processDelegate = context.coordinator
-        view.startProcess(executable: executablePath, environment: Self.environment)
+        view.startProcess(executable: executablePath, args: arguments, environment: Self.environment)
         return view
     }
 

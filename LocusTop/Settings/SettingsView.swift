@@ -2,9 +2,24 @@ import SwiftUI
 
 struct SettingsView: View {
     @AppStorage(TerminalFont.sizeKey) private var fontSize = TerminalFont.defaultSize
+    @AppStorage(AppearancePreference.defaultsKey) private var appearance = AppearancePreference.system
+    @AppStorage(BtopSettingsSource.defaultsKey) private var btopSettings = BtopSettingsSource.locusTop
 
     var body: some View {
         Form {
+            Section {
+                Picker("Appearance", selection: $appearance) {
+                    ForEach(AppearancePreference.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                LabeledContent("Font size") {
+                    Stepper(value: $fontSize, in: 9...24, step: 1) {
+                        Text("\(Int(fontSize)) pt")
+                            .monospacedDigit()
+                    }
+                }
+            }
+
             Section {
                 ForEach(Tool.allCases) { tool in
                     ToolPathField(tool: tool)
@@ -16,18 +31,34 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Section("Text") {
-                LabeledContent("Font size") {
-                    Stepper(value: $fontSize, in: 9...24, step: 1) {
-                        Text("\(Int(fontSize)) pt")
-                            .monospacedDigit()
-                    }
+            Section {
+                Picker("btop settings", selection: $btopSettings) {
+                    ForEach(BtopSettingsSource.allCases) { Text($0.title).tag($0) }
                 }
+                .pickerStyle(.segmented)
+            } footer: {
+                Text(btopSettingsExplanation)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
         .scrollDisabled(true)
         .frame(width: 520)
         .fixedSize()
+        .onChange(of: appearance) { _, preference in
+            preference.apply()
+        }
+    }
+
+    private var btopSettingsExplanation: String {
+        switch btopSettings {
+        case .locusTop:
+            """
+            A copy of your btop settings that takes its colours from Locus Top, so it follows light and \
+            dark mode. btop in your terminal is unchanged.
+            """
+        case .own:
+            "The same settings and theme as btop in your terminal. Changes made in either place apply to both."
+        }
     }
 }
