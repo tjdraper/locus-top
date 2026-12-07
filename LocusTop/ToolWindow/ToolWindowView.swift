@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ToolWindowView: View {
-    let tool: Tool
+    let session: ToolSession
 
     @AppStorage private var configuredPath: String
     @AppStorage(TerminalFont.sizeKey) private var fontSize = TerminalFont.defaultSize
@@ -10,9 +10,9 @@ struct ToolWindowView: View {
     @State private var arguments: [String] = []
     @Environment(\.dismissWindow) private var dismissWindow
 
-    init(tool: Tool) {
-        self.tool = tool
-        _configuredPath = AppStorage(wrappedValue: "", tool.pathDefaultsKey)
+    init(session: ToolSession) {
+        self.session = session
+        _configuredPath = AppStorage(wrappedValue: "", session.tool.pathDefaultsKey)
     }
 
     var body: some View {
@@ -20,16 +20,16 @@ struct ToolWindowView: View {
             switch resolution {
             case .found(let path):
                 TerminalHost(executablePath: path, arguments: arguments, fontSize: fontSize) {
-                    dismissWindow(id: tool.windowID)
+                    dismissWindow()
                 }
                 // Changing the program or its settings in Settings restarts it in place.
                 .id([path] + arguments)
             case .configuredPathMissing(let path):
-                ToolMissingView(tool: tool, detail: "Nothing runnable is at \(path).", retry: resolve)
+                ToolMissingView(tool: session.tool, detail: "Nothing runnable is at \(path).", retry: resolve)
             case .notFound:
                 ToolMissingView(
-                    tool: tool,
-                    detail: "Install it with Homebrew (brew install \(tool.executableName)), or set its location in Settings.",
+                    tool: session.tool,
+                    detail: "Install it with Homebrew (brew install \(session.tool.executableName)), or set its location in Settings.",
                     retry: resolve
                 )
             case nil:
@@ -37,14 +37,27 @@ struct ToolWindowView: View {
             }
         }
         .frame(minWidth: 480, minHeight: 300)
-        .background(RememberedWindowFrame(name: tool.windowID))
+        .navigationTitle(session.title)
+        .background(RememberedWindowFrame(name: session.id))
         .task(id: [configuredPath, btopSettings.rawValue]) { resolve() }
-        .onAppear { OpenWindowsStore.shared.windowOpened(tool) }
-        .onDisappear { OpenWindowsStore.shared.windowClosed(tool) }
+        .onAppear { OpenWindowsStore.shared.windowOpened(session) }
+        .onDisappear { OpenWindowsStore.shared.windowClosed(session) }
     }
 
     private func resolve() {
-        arguments = tool == .btop ? btopSettings.arguments() : []
-        resolution = ToolPathResolver().resolve(executableName: tool.executableName, configuredPath: configuredPath)
+        if let host = session.host {
+            arguments = RemoteLaunchCommand.arguments(
+                tool: session.tool,
+                host: host,
+                usesLocusTopBtopConfig: btopSettings == .locusTop
+            )
+            resolution = .found(RemoteLaunchCommand.sshPath)
+        } else {
+            arguments = session.tool == .btop ? btopSettings.arguments() : []
+            resolution = ToolPathResolver().resolve(
+                executableName: session.tool.executableName,
+                configuredPath: configuredPath
+            )
+        }
     }
 }

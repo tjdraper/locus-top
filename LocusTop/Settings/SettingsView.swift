@@ -43,6 +43,8 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            SSHHostsSettingsSection()
+
             UpdateSettingsSection(updates: updates)
         }
         .formStyle(.grouped)
@@ -59,10 +61,14 @@ struct SettingsView: View {
         case .locusTop:
             """
             A copy of your btop settings that takes its colours from Locus Top, so it follows light and \
-            dark mode. btop in your terminal is unchanged.
+            dark mode. btop in your terminal is unchanged. On an SSH host, the copy is made from that \
+            host's settings.
             """
         case .own:
-            "The same settings and theme as btop in your terminal. Changes made in either place apply to both."
+            """
+            The same settings and theme as btop in your terminal on each machine. Changes made in either \
+            place apply to both.
+            """
         }
     }
 }

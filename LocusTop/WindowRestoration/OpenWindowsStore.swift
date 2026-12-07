@@ -7,28 +7,37 @@ final class OpenWindowsStore {
 
     private static let key = "OpenToolWindows"
     private let defaults: UserDefaults
-    private let openAtLaunch: Set<Tool>
+    private let openAtLaunch: [ToolSession]
+    private var stillToReopen: [ToolSession]
     private var isQuitting = false
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         openAtLaunch = Self.load(from: defaults)
+        stillToReopen = openAtLaunch
     }
 
     var chooserLaunchBehavior: SceneLaunchBehavior {
         openAtLaunch.isEmpty ? .presented : .suppressed
     }
 
-    func launchBehavior(for tool: Tool) -> SceneLaunchBehavior {
-        openAtLaunch.contains(tool) ? .presented : .suppressed
+    var reopenerLaunchBehavior: SceneLaunchBehavior {
+        openAtLaunch.isEmpty ? .suppressed : .presented
     }
 
-    func windowOpened(_ tool: Tool) {
-        update { $0.insert(tool) }
+    func takeWindowsToReopen() -> [ToolSession] {
+        defer { stillToReopen = [] }
+        return stillToReopen
     }
 
-    func windowClosed(_ tool: Tool) {
-        update { $0.remove(tool) }
+    func windowOpened(_ session: ToolSession) {
+        update { open in
+            if !open.contains(session) { open.append(session) }
+        }
+    }
+
+    func windowClosed(_ session: ToolSession) {
+        update { $0.removeAll { $0 == session } }
     }
 
     /// Windows close as the app quits, and those closes must not count as the user closing them.
@@ -36,14 +45,14 @@ final class OpenWindowsStore {
         isQuitting = true
     }
 
-    private func update(_ change: (inout Set<Tool>) -> Void) {
+    private func update(_ change: (inout [ToolSession]) -> Void) {
         guard !isQuitting else { return }
         var open = Self.load(from: defaults)
         change(&open)
-        defaults.set(open.map(\.rawValue).sorted(), forKey: Self.key)
+        defaults.set(open.map(\.id), forKey: Self.key)
     }
 
-    private static func load(from defaults: UserDefaults) -> Set<Tool> {
-        Set((defaults.stringArray(forKey: key) ?? []).compactMap(Tool.init(rawValue:)))
+    private static func load(from defaults: UserDefaults) -> [ToolSession] {
+        (defaults.stringArray(forKey: key) ?? []).compactMap(ToolSession.init(id:))
     }
 }

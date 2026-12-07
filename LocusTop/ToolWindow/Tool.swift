@@ -1,10 +1,9 @@
-nonisolated enum Tool: String, CaseIterable, Identifiable {
+nonisolated enum Tool: String, CaseIterable, Identifiable, Codable {
     case btop
     case htop
 
     var id: String { rawValue }
     var executableName: String { rawValue }
-    var windowID: String { rawValue }
     var displayName: String { rawValue }
     var pathDefaultsKey: String { "\(rawValue)Path" }
 

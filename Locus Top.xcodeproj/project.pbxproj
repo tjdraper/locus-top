@@ -39,8 +39,13 @@
 		324EA489305F81D100DDFE7D /* Exceptions for "LocusTop" folder in "Locus Top Tests" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				RemoteHosts/SSHConfigHosts.swift,
+				RemoteHosts/SSHHostList.swift,
 				ToolLaunch/BtopConfigSeed.swift,
+				ToolLaunch/RemoteLaunchCommand.swift,
 				ToolLaunch/ToolPathResolver.swift,
+				ToolWindow/Tool.swift,
+				ToolWindow/ToolSession.swift,
 				Updates/UpdateChannelPreference.swift,
 			);
 			target = 324EA44A305F81D100DDFE7D /* Locus Top Tests */;

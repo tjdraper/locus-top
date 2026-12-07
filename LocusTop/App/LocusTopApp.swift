@@ -15,8 +15,35 @@ struct LocusTopApp: App {
         .defaultLaunchBehavior(openWindows.chooserLaunchBehavior)
         .restorationBehavior(.disabled)
 
-        toolWindow(.btop, shortcut: "1", firstPosition: UnitPoint(x: 0.4, y: 0.4))
-        toolWindow(.htop, shortcut: "2", firstPosition: UnitPoint(x: 0.6, y: 0.6))
+        // One window per session; opening a session that already has a window brings that window forward.
+        // macOS's own window restoration is off for every window, because it would reopen windows
+        // alongside the ones `OpenWindowsStore` reopens.
+        WindowGroup(for: ToolSession.self) { value in
+            if let session = value.wrappedValue {
+                ToolWindowView(session: session)
+            }
+        }
+        .defaultSize(width: 960, height: 640)
+        .defaultLaunchBehavior(.suppressed)
+        .restorationBehavior(.disabled)
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                // Every window is opened for a particular tool and place, so File › New Window has nothing
+                // to open.
+            }
+            CommandGroup(before: .windowList) {
+                OpenToolCommands()
+            }
+        }
+
+        Window("", id: WindowReopener.windowID) {
+            WindowReopener()
+        }
+        .windowStyle(.plain)
+        .windowResizability(.contentSize)
+        .defaultLaunchBehavior(openWindows.reopenerLaunchBehavior)
+        .restorationBehavior(.disabled)
+        .commandsRemoved()
 
         Settings {
             SettingsView(updates: appDelegate.updates)
@@ -26,19 +53,5 @@ struct LocusTopApp: App {
                 CheckForUpdatesButton(updates: appDelegate.updates)
             }
         }
-    }
-
-    /// macOS's own window restoration is off for every window, because it would reopen windows
-    /// alongside the ones `OpenWindowsStore` reopens. `firstPosition` keeps the two tool windows from
-    /// opening exactly on top of each other before either has a remembered frame.
-    private func toolWindow(_ tool: Tool, shortcut: KeyEquivalent, firstPosition: UnitPoint) -> some Scene {
-        Window(tool.displayName, id: tool.windowID) {
-            ToolWindowView(tool: tool)
-        }
-        .defaultSize(width: 960, height: 640)
-        .defaultPosition(firstPosition)
-        .keyboardShortcut(shortcut)
-        .defaultLaunchBehavior(openWindows.launchBehavior(for: tool))
-        .restorationBehavior(.disabled)
     }
 }

@@ -4,6 +4,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let updates = UpdateController()
 
     func applicationWillFinishLaunching(_: Notification) {
+        // Tool windows share one window group, which macOS would gather into tabs of a single window.
+        NSWindow.allowsAutomaticWindowTabbing = false
         AppearancePreference.saved.apply()
     }
 

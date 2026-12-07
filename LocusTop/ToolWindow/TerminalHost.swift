@@ -47,7 +47,9 @@ struct TerminalHost: NSViewRepresentable {
 
     private static var environment: [String] {
         let path = (ToolPathResolver.searchFolders + ["/bin", "/usr/sbin", "/sbin"]).joined(separator: ":")
-        return Terminal.getEnvironmentVariables(termName: "xterm-256color", trueColor: true) + ["PATH=\(path)"]
+        // ssh reaches keys held by the SSH agent through SSH_AUTH_SOCK, which SwiftTerm's list leaves out.
+        let agent = ProcessInfo.processInfo.environment["SSH_AUTH_SOCK"].map { ["SSH_AUTH_SOCK=\($0)"] } ?? []
+        return Terminal.getEnvironmentVariables(termName: "xterm-256color", trueColor: true) + ["PATH=\(path)"] + agent
     }
 
     final class Coordinator: LocalProcessTerminalViewDelegate {
