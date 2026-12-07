@@ -95,8 +95,10 @@ xcodebuild -exportArchive \
     -allowProvisioningUpdates
 
 step "Notarizing (this waits for Apple)"
-# Plain `zip` drops the symlinks and extended attributes that a signed bundle needs.
-ditto -c -k --keepParent "$EXPORTED_APP" "$ZIP"
+# Plain `zip` drops the symlinks a signed bundle needs. The extended attributes macOS adds, such as
+# com.apple.provenance, are left out: ditto stores them as `._` files, which unzip tools other than
+# Archive Utility write out as real files, and Gatekeeper rejects those as unsealed contents.
+ditto -c -k --norsrc --noextattr --noacl --keepParent "$EXPORTED_APP" "$ZIP"
 xcrun notarytool submit "$ZIP" "${NOTARY_KEY[@]}" --wait
 
 step "Stapling"
