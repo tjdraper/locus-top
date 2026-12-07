@@ -3,6 +3,16 @@
     <channel>
         <title>Locus Top</title>
         <item>
+            <title>2026.3</title>
+            <pubDate>Mon, 07 Dec 2026 09:42:27 -0600</pubDate>
+            <link>https://github.com/tjdraper/locus-top</link>
+            <sparkle:version>2026.3</sparkle:version>
+            <sparkle:shortVersionString>2026.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://tjdraper.github.io/locus-top/LocusTop-2026.3.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/tjdraper/locus-top/releases/download/v2026.3/LocusTop-2026.3.zip" length="5111362" type="application/octet-stream" sparkle:edSignature="QAJRCQALA/voEpwrfcPldH9BG42zULS+P8QY87O21nUx8Qrjxt8EyxguxjjZXj8qAmpYG58OxnNCriI6jfWSDg=="/>
+        </item>
+        <item>
             <title>2026.2</title>
             <pubDate>Sun, 06 Dec 2026 18:53:13 -0600</pubDate>
             <link>https://github.com/tjdraper/locus-top</link>
